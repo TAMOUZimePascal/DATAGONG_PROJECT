@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>ELECTION APP</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <link href='https://fonts.googleapis.com/css?family=Pacifico' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Arimo' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Hind:300' rel='stylesheet' type='text/css'>
+  <link href='https://fonts.googleapis.com/css?family=Open+Sans+Condensed:300' rel='stylesheet' type='text/css'>
+  <style>
+    body {
+        font-family: 'Open Sans', sans-serif;
+        background: linear-gradient(135deg, #670d10 0%, #092756 100%);
+        color: #fff;
+        text-align: center;
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.8);
+        padding: 20px;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 500px;
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+ <div class="container">
+    <h1>PREDICTION DE l'ELECTION PRESIDENTIELLE AMERICAINE DE 2020</h1>
+    <!-- Main Input For Receiving Query to our ML -->
+    <form action="{{ url_for('predict')}}" method="post">
+        <div class="form-group">
+            <input type="text" class="form-control" name="state_name" placeholder="Enter United State" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="text" class="form-control" name="county_name" placeholder="Name of County" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Some_college_or_associate's_degree,_2015-19" placeholder="Nombre de personne ayant fait l'université ou diplômé, 2015-19" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Births_2019" placeholder="Naissance, 2019" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="POP_ESTIMATE_2019" placeholder="Estimation de la population en 2019" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Civilian_labor_force_2019" placeholder="Force de travail civile en 2019" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Deaths_2019" placeholder="Décès, 2019" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Employed_2019" placeholder="Emploi, 2019" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Bachelor's_degree_or_higher,_2015-19" placeholder="Licence ou plus, 2015-19" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="GQ_ESTIMATES_2019" placeholder="Estimation des populations en logement collectif, 2019" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Percent_of_adults_with_a_bachelor's_degree_or_higher,_2015-19" step="any" placeholder="Pourcentage d'adultes ayant une licence ou plus, 2015-19" required="required" />
+        </div>
+        <div class="form-group">
+            <input type="number" class="form-control" name="Percent_of_adults_with_a_high_school_diploma_only,_2015-19" step="any" placeholder="Pourcentage d'adultes ayant uniquement un diplôme de lycée, 2015-19" required="required" />
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Predict</button>
+    </form>
+
+    <br>
+    <br>
+    {{ prediction_text }}
+ </div>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
